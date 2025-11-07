@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Uma surpresa pra você</title>
+<style>
+  :root{
+    --bg:#0f1724; --card:#0b1220; --accent:#ff6b6b; --muted:#9aa4b2;
+    --glass: rgba(255,255,255,0.04);
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  }
+  html,body{height:100%; margin:0; background:linear-gradient(180deg,var(--bg), #081021); color:#e8eef6}
+  .wrap{min-height:100vh; display:flex; align-items:center; justify-content:center; padding:28px; box-sizing:border-box}
+  .card{
+    width:920px; max-width:98%; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border-radius:16px; padding:28px; box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+    position:relative; overflow:hidden; border:1px solid rgba(255,255,255,0.03)
+  }
+  header{display:flex; gap:16px; align-items:center}
+  .avatar{
+    width:88px; height:88px; border-radius:14px; flex:0 0 88px; background:linear-gradient(135deg,#1b2a44,#24385b); display:grid; place-items:center; font-size:34px;
+    border:1px solid rgba(255,255,255,0.04)
+  }
+  h1{margin:0; font-size:22px}
+  p.lead{color:var(--muted); margin:6px 0 0; font-size:14px}
+  .main{
+    display:grid; grid-template-columns: 1fr 360px; gap:22px; margin-top:22px;
+  }
+  @media(max-width:900px){ .main{grid-template-columns:1fr} .right{order:-1} }
+  .panel{background:var(--glass); padding:18px; border-radius:12px; border:1px solid rgba(255,255,255,0.02)}
+  .typewriter{font-family: "Courier New", monospace; font-size:18px; white-space:pre-wrap; min-height:120px}
+  .actions{display:flex; gap:10px; margin-top:14px}
+  .btn{
+    background:linear-gradient(90deg,var(--accent), #ff9a9a); border:none; color:#081021; padding:10px 14px; border-radius:10px; cursor:pointer; font-weight:600;
+    box-shadow: 0 6px 18px rgba(255,107,107,0.12);
+  }
+  .btn.ghost{background:transparent; color:var(--muted); border:1px solid rgba(255,255,255,0.04)}
+  .right{display:flex; flex-direction:column; gap:12px}
+  .photo-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:8px}
+  .photo-grid img{width:100%; height:120px; object-fit:cover; border-radius:8px; background:#081426; display:block}
+  .letter{
+    transform-origin:top center; transition: transform .6s cubic-bezier(.2,.9,.25,1), opacity .45s;
+    padding:14px; border-radius:10px; background:linear-gradient(180deg,#061226,#07142b); border:1px solid rgba(255,255,255,0.02);
+    opacity:0; transform:translateY(18px) scale(.98)
+  }
+  .letter.open{opacity:1; transform:translateY(0) scale(1)}
+  .heart{
+    width:72px; height:72px; display:grid; place-items:center; margin:auto; font-size:34px; filter:drop-shadow(0 8px 18px rgba(255,90,90,0.12));
+  }
+  .quiz q{display:block; margin-bottom:12px}
+  .quiz .qtitle{font-weight:700; margin-bottom:6px}
+  .choices button{display:block; width:100%; text-align:left; padding:8px 10px; margin-bottom:8px; border-radius:8px; border:1px solid rgba(255,255,255,0.03); background:transparent; color:var(--muted); cursor:pointer}
+  .result{padding:10px; border-radius:8px; margin-top:8px}
+  footer{display:flex; justify-content:space-between; align-items:center; margin-top:14px; color:var(--muted); font-size:13px}
+  /* small flourish */
+  .sparkle{position:absolute; inset:0; pointer-events:none}
+  canvas.confetti{position:absolute; inset:0; width:100%; height:100%; pointer-events:none}
+  /* small credit button */
+  .small{font-size:12px; opacity:.9}
+  input[type="file"]{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <canvas class="confetti" id="confetti"></canvas>
+    <div class="sparkle" aria-hidden="true"></div>
+
+    <header>
+      <div class="avatar" id="avatar">💌</div>
+      <div>
+        <h1 id="title">Para a mulher mais incrível — <span id="namePlaceholder">[Nome dela]</span></h1>
+        <p class="lead" id="subtitle">Abra a surpresa</p>
+      </div>
+      <div style="margin-left:auto; text-align:right">
+        <div class="small">Feito com ❤️</div>
+        <div class="small" style="opacity:.7">Clique em "Abrir" para começar</div>
+      </div>
+    </header>
+
+    <div class="main">
+      <section class="panel left">
+        <div class="typewriter" id="typewriter">Olá —</div>
+        <div class="actions">
+          
+          <button class="btn" id="openBtn">✨ Abrir surpresa</button>
+          <label class="btn ghost" >
+            <audio id="myAudio" controls>
+              <source src="Dress - Taylor Swift (youtube).mp3" type="audio/mpeg">
+             
+            </audio>
+            
+            
+            <input id="fileInput" type="file" accept="image/*" multiple>
+          </label>
+        </div>
+
+        <div style="margin-top:14px" class="letter" id="letter">
+          <div class="heart" id="heart">❤️</div>
+          <h3 style="margin:6px 0 4px">Minha vi,</h3>
+          <p style="margin:0 0 8px; color:var(--muted)">
+           Eu preparei isso pra você, eu fiz a estrutura mas a IA deu o prompt rsrs, mas um dia eu espero estar suficientemente boa pra fazer tudo sozinha, enfim, fiz isso pra dizer que eu te amo demais, você é minha melhor companhia do mundo e eu amo estar com você e espero estar com você todos os dias da minha vida, espero que a gente construa uma família juntas, eu você e nossas gatinhas pra gente chegar em casa e ficar cheirando hehe, obrigada por ser essa mulher incrível que você é
+pra mim, companheira, estudiosa, perfeita, gostosa, responsável, carinhosa, e um pouquinho especial, mas eu amo você do mesmo jeito e vou amar você pra sempre, agradeço todos os dias por você ter entrado na minha vida, é a famosa frase de "voce entrou de repente e mudou tudo” mas foi literalmente isso que aconteceu kkkkk, e mudou pra melhor, já pensou eu ainda estar cursando um curso que eu detesto. O efeito borboleta é muito real, pq se eu não tivesse entrado na color eu nao conhecia você, e se você não voltasse você não iria me conhecer, e nao iria conhecer pessoas incríveis na minha faculdade, e talvez você nem estivesse fazendo seu mestrado e também conhecendo pessoas incríveis que estudam com você, você nunca iria pro churrasco do shrek do teu curso e não veria o rodrigo tao doido e bêbado kkkkkk, e eu nunca trabalharia com o que eu realmente gosto e com marcas tão incríveis, enfim, eu acredito muito no efeito borboleta e no significado Maktub, significa que, estava destinado a acontecer, ou estava escrito, e eu tenho certeza que era pra ser a gente, você é a metade do meu coco e a gente si completa tlgd manuu, eu amo você demais demais demais, e quero passar o resto da minha vida com você, pq eu tenho certeza que é você que eu quero pra mim. OBRIGADA POR SER VOCÊ MARIA EDUARDA LIOTTO!!!!!!!!!!!!!!!!!! EU TE AMO PRA TODO SEMPRE
+"E o que fazer quando você consegue realizar o seu maior sonho? Bom, essa é a melhor parte, você tem que encontrar um novo." - rapunzel.
+O meu maior sonho é ter você pra mim, e o meu novo sonho que eu quero encontrar é um futuro com você. 
+
+          <p style="margin:0 0 8px">Beijos, <strong id="signature">be</strong></p>
+        </div>
+
+        
+          </div>
+          <div id="quizResult" class="result" style="display:none"></div>
+        </div>
+      </section>
+
+      <aside class="right">
+        <div class="panel">
+          <strong>Fotos</strong>
+          <div class="photo-grid" id="photos">
+            <!-- placeholders -->
+            <img if=figura src="img_3979.jpg" alt="Foto 1" data-default>
+            <img src="" alt="Foto 2" data-default>
+            <img src="" alt="Foto 3" data-default>
+            <img src="" alt="Foto 4" data-default>
+          </div>
+          <small style="display:block; margin-top:8px; color:var(--muted)">Clique em "Substituir fotos" para adicionar imagens (ou arraste pra galeria).</small>
+        </div>
+
+        <div class="panel" style="text-align:center">
+          <strong>Toque especial</strong>
+          <p style="margin:6px 0 10px; color:var(--muted)">Ative a música enquanto ela lê.</p>
+          <input id="audioUrl" type="text" placeholder="Cole URL do mp3 (opcional)" style="width:100%; padding:8px; border-radius:8px; border:1px solid rgba(255,255,255,0.03); background:transparent; color:var(--muted)">
+        </div>
+      </aside>
+    </div>
+
+    <footer>
+      <div class="small">Dica: mande como anexo .html — ela só precisa abrir no navegador.</div>
+      <div class="small" id="version">v1.0</div>
+    </footer>
+  </div>
+  
+
+</div>
+
+<audio src=""></audio>
+
+
+</audio>
+
+
+<script>
+/* =======================
+   CONFIGURAR AQUI (mude nomes e mensagens)
+   ======================= */
+const CONFIG = {
+  herName: "MinhaDama",           // nome que aparece no topo
+  yourName: "Be",      // assinatura
+  initialMessage: "Oi, meu amor ❤️\n\nEu programei uma pequena surpresa pra você hihihi, to testando meus dotes programotes ",
+  quiz: [
+    {q:"Onde nos conhecemos?", choices:["Na faculdade","No trabalho","Num barzinho","Pelo app"], a:1}, 
+    {q:"Qual foi o primeiro filme juntos?", choices:["Beleza Fatal","O Macaco","Acompanhante Imperfeita","Invocação do Mal"], a:2},
+    {q:"Qual meu body splash preferido, que eu amo quando vc usa", choices:["Virginia Dourado","Virginia Branco","Romã","Pessego da Natureba"], a:1},
+    {q:"Dia da nossa primeira bitoca?", choices:["25","24","23","26"], a:0},
+    {q:"o que a gente mais gosta de fazer juntas", choices:["ficar deitada com as gatinhas","comer sushi","ver serie juntas","dormir agarradinhas"], a:0},  
+
+],
+
+  confettiBurst: 120
+};
+/* ======================= */
+
+document.getElementById('namePlaceholder').textContent = CONFIG.herName;
+document.getElementById('signature').textContent = CONFIG.yourName;
+
+const typeEl = document.getElementById('typewriter');
+const letter = document.getElementById('letter');
+const openBtn = document.getElementById('openBtn');
+const musicBtn = document.getElementById("/Users/yarabetina/Downloads/Dress - Taylor Swift (youtube).mp3");
+const audio = document.getElementById("/Users/yarabetina/Downloads/Dress - Taylor Swift (youtube).mp3");
+const audioUrlInput = document.getElementById("/Users/yarabetina/Downloads/Dress - Taylor Swift (youtube).mp3");
+const fileInput = document.getElementById('fileInput');
+const photos = document.getElementById('photos');
+const avatar = document.getElementById('avatar');
+
+let typingIndex = 0;
+let typingText = CONFIG.initialMessage;
+let typingTimer;
+
+function startTyping(){ typingIndex=0; typeEl.textContent=''; clearInterval(typingTimer);
+  typingTimer = setInterval(()=>{
+    if(typingIndex < typingText.length){
+      typeEl.textContent += typingText[typingIndex++];
+    } else clearInterval(typingTimer);
+  }, 28);
+}
+startTyping();
+
+/* open surprise */
+openBtn.addEventListener('click', ()=>{
+  letter.classList.toggle('open');
+  burstConfetti();
+  pulseHeart();
+});
+
+/* music */
+musicBtn.addEventListener('click', ()=>{
+  const url = "url; /Users/yarabetina/Downloads/Dress - Taylor Swift (youtube).mp3"();
+  if("url; /Users/yarabetina/Downloads/Dress - Taylor Swift (youtube).mp3"){ alert( ); return; }
+  audio.src = "url; /Users/yarabetina/Downloads/Dress - Taylor Swift (youtube).mp3"
+  audio.play().catch(err=>alert("url; /Users/yarabetina/Downloads/Dress - Taylor Swift (youtube).mp3"));
+
+/* music */
+musicBtn.addEventListener("/Users/yarabetina/Downloads/Dress - Taylor Swift (youtube).mp3", ()=>{
+    // 1. O caminho do arquivo de música deve ser atribuído ao 'audio.src'
+    // Não é necessário usar a variável 'url' para isso, mas manteremos a sintaxe correta
+    const audioFilePath = "/Users/yarabetina/Downloads/Dress - Taylor Swift (youtube).mp3";
+
+    // 2. Não há necessidade deste 'if' complexo, a verificação de erro deve ser feita no 'audio.play()'
+    // if("url; /Users/yarabetina/Downloads/Dress - Taylor Swift (youtube).mp3"){ alert(); return; }
+
+    // **ASSUMIMOS QUE 'audio' É UMA TAG DE ÁUDIO EXISTENTE NO HTML (ex: document.getElementById('myAudio'))**
+    // Se 'audio' for uma variável que armazena a referência para um elemento <audio>
+
+    // 3. Atribui a origem do áudio
+    audio.src = audioFilePath;
+
+    // 4. Tenta tocar o áudio e captura qualquer erro (como a falta de interação do usuário)
+    audio.play()
+        .then(() => {
+            // Sucesso ao tocar a música
+            console.log("Música iniciada com sucesso!");
+        })
+        .catch(error => {
+            // Falha ao tocar a música (ex: o navegador bloqueou o autoplay)
+            alert("Erro ao tentar tocar a música: " + error.message);
+            console.error("Erro no play:", error);
+        })
+
+
+
+      });
+
+
+
+});
+
+
+/* drag & drop images */
+fileInput.addEventListener(maria3.jpg, handleFiles);
+photos.addEventListener('dragover', e=>{ e.preventDefault(); photos.style.opacity=.85; });
+photos.addEventListener('dragleave', e=>{ e.preventDefault(); photos.style.opacity=1; });
+photos.addEventListener('drop', e=>{ e.preventDefault(); photos.style.opacity=1; if(e.dataTransfer.files) handleFiles({target:{files:e.dataTransfer.files}}); });
+
+function handleFiles(e){
+  const files = e.target.files;
+  for(let i=0;i<Math.min(files.length,4);i++){
+    const f = files[i];
+    if(!f.type.startsWith('image/')) continue;
+    const reader = new FileReader();
+    reader.onload = (ev)=>{ const img = photos.querySelectorAll(maria3.jpg
+    )[i]; img.src = ev.target.result; }
+    reader.readAsDataURL(f);
+  }
+}
+
+/* small quiz */
+const quizEl = document.getElementById('quiz');
+const quizResult = document.getElementById('quizResult');
+let answers = [];
+
+function renderQuiz(){
+  CONFIG.quiz.forEach((item, idx)=>{
+    const q = document.createElement('div');
+    q.className='q';
+    const title = document.createElement('div');
+    title.className='qtitle'; title.textContent = (idx+1)+'. '+item.q;
+    q.appendChild(title);
+    const ch = document.createElement('div'); ch.className='choices';
+    item.choices.forEach((c, ci)=>{
+      const btn = document.createElement('button');
+      btn.textContent = c;
+      btn.addEventListener('click', ()=>{
+        answers[idx]=ci;
+        btn.style.borderColor='rgba(255,107,107,0.7)';
+        // mark selections visually
+        Array.from(ch.children).forEach(b=>b.style.opacity=.6);
+        btn.style.opacity=1;
+        checkQuiz();
+      });
+      ch.appendChild(btn);
+    });
+    q.appendChild(ch);
+    quizEl.appendChild(q);
+  });
+}
+function checkQuiz(){
+  if(answers.filter(x=>x!==undefined).length === CONFIG.quiz.length){
+    let score=0;
+    CONFIG.quiz.forEach((item,i)=>{ if(answers[i]===item.a) score++; });
+    const text = score === CONFIG.quiz.length ? "Você acertou tudo! ❤️" : `Acertou ${score} de ${CONFIG.quiz.length}.`;
+    quizResult.style.display='block';
+    quizResult.textContent = text + " Obrigada por participar :)";
+    burstConfetti();
+  }
+}
+renderQuiz();
+
+/* confetti (simple) */
+const c = document.getElementById('confetti');
+const ctx = c.getContext('2d');
+function resizeCanvas(){ c.width = c.clientWidth*devicePixelRatio; c.height = c.clientHeight*devicePixelRatio; ctx.scale(devicePixelRatio, devicePixelRatio); }
+resizeCanvas(); window.addEventListener('resize', resizeCanvas);
+
+function burstConfetti(count=CONFIG.confettiBurst){
+  const W = c.clientWidth, H = c.clientHeight;
+  const pieces = [];
+  for(let i=0;i<count;i++){
+    pieces.push({
+      x: W/2, y: H/3,
+      vx: (Math.random()-0.5)*12, vy: Math.random()*-8-2,
+      r: Math.random()*6+4,
+      c: ['#ffadad','#ffd6a5','#fdffb6','#caffbf','#9bf6ff','#a0c4ff','#bdb2ff'][Math.floor(Math.random()*7)],
+      rot: Math.random()*360, vr: (Math.random()-0.5)*12
+    });
+  }
+  let t=0;
+  function step(){
+    ctx.clearRect(0,0,c.clientWidth,c.clientHeight);
+    pieces.forEach(p=>{
+      p.x += p.vx; p.y += p.vy; p.vy += 0.35; p.rot += p.vr;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot*Math.PI/180);
+      ctx.fillStyle = p.c;
+      ctx.fillRect(-p.r/2, -p.r/2, p.r, p.r*1.6);
+      ctx.restore();
+    });
+    t++;
+    if(t<140) requestAnimationFrame(step);
+    else ctx.clearRect(0,0,c.clientWidth,c.clientHeight);
+  }
+  step();
+}
+
+/* heart pulse */
+function pulseHeart(){
+  const h = document.getElementById('heart');
+  h.animate([{transform:'scale(1)'},{transform:'scale(1.18)'},{transform:'scale(1)'}], {duration:900, iterations:1, easing:'cubic-bezier(.2,.9,.25,1)'});
+}
+
+/* small personalization: avatar initials */
+avatar.textContent = CONFIG.herName.split(' ').map(s=>s[0]).slice(0,2).join('').toUpperCase();
+
+
+
+
+
+
+</script>
+</body>
+</html>
+
